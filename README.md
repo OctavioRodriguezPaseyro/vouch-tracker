@@ -23,7 +23,10 @@ The baseline is `data/baseline.json`, created once and never overwritten by the 
 
 ```
 .github/workflows/track.yml   weekly exact check + commit + drift issue
+.github/workflows/stale.yml   Tuesday staleness check
 scripts/collect.mjs           Node entrypoint used by the Action
+scripts/test-alert.mjs        synthetic drift check; never writes data/
+scripts/check-stale.mjs       fails when the latest snapshot is older than 8 days
 scripts/set-github-token.sh   stores the fine-grained PAT as an Actions secret
 src/tracker.js                collector (GitHub + npm + tarball hashing)
 src/index.js                  Cloudflare Worker status page
@@ -80,10 +83,36 @@ No D1 binding, cron trigger, or Worker secret is required.
 GitHub Actions cron is UTC:
 
 ```yaml
-- cron: "0 12 * * 1"
+- cron: "17 12 * * 1"   # Monday 09:17 Uruguay
+- cron: "17 12 * * 2"   # Tuesday staleness check
 ```
 
-Uruguay is UTC-3 year-round, so this is Monday 09:00 local. Each run commits a snapshot, which also keeps the scheduled workflow active.
+The 17-minute offset avoids the top-of-hour window where GitHub schedules are more likely to be delayed or dropped. Each run commits a snapshot, which also keeps the scheduled workflow active. The Tuesday job opens or comments on an issue if `data/latest.json` is older than 8 days; the status page shows the same warning.
+
+## Validation
+
+- **Normal run:** `gh workflow run track.yml --repo OctavioRodriguezPaseyro/vouch-tracker`.
+- **Synthetic alert:** `gh workflow run track.yml -f mode=test-alert`. It mutates an in-memory copy of the baseline, asserts that the expected drift fields are reported, and exits without touching `data/`, the real baseline, or the history.
+- **Staleness:** `gh workflow run stale.yml` checks the age of the latest snapshot.
+- **Two scheduled runs:** the workflow must complete twice with `event=schedule` before the deployment is considered closed.
+
+## Identities
+
+Do not collapse these three labels in reports:
+
+| Identity | Meaning |
+|---|---|
+| `v0.2.3` | Declared package version |
+| `75e437d` | Published tag / npm artifact |
+| `35c0d43` + `ddc6a404…` | Exact build used by the OpenCode pilot |
+
+The tracker follows the published npm artifact and tag. The pilot's post-tag build is a separate identity and is not the npm artifact.
+
+## Token permissions
+
+- `GITHUB_TOKEN` (the workflow's own token): `contents: write` and `issues: write`; nothing else.
+- `VOUCH_GITHUB_TOKEN` (Actions secret): fine-grained, only `vouch-gate`, **Contents: Read-only** and **Metadata: Read-only**.
+- The Cloudflare Worker has no secrets, no D1 binding, and no cron.
 
 ## Failure behavior
 

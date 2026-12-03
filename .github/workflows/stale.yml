@@ -1,0 +1,35 @@
+name: vouch-tracker-stale
+
+on:
+  schedule:
+    - cron: "17 12 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check snapshot age
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OUT=$(node scripts/check-stale.mjs 2>&1) || {
+            EXISTING=$(gh issue list --state open --search 'Vouch tracker stale snapshot in:title' --json number --jq '.[0].number')
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "$OUT"
+            else
+              gh issue create --title "Vouch tracker stale snapshot" --body "$OUT"
+            fi
+            exit 0
+          }
+          echo "$OUT"

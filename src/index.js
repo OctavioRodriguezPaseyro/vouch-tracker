@@ -53,6 +53,10 @@ function renderStatus(payload) {
   const drift = data?.drift ?? {};
   const rows = payload.recent_runs ?? [];
   const lastRun = rows[0];
+  const ageDays = latest?.checked_at
+    ? (Date.now() - Date.parse(latest.checked_at)) / 86_400_000
+    : null;
+  const stale = ageDays === null || ageDays > 8;
 
   const alertRows = alerts.length
     ? alerts
@@ -100,6 +104,7 @@ function renderStatus(payload) {
 <p class="muted">Weekly exact check in <a href="https://github.com/${REPO}/actions">GitHub Actions</a>; this Worker only renders the committed snapshot. Cron: Monday 12:00 UTC (09:00 Uruguay).</p>
 <p>Baseline: <code>${escapeHtml(latest?.baseline_created_at ?? "not created")}</code></p>
 <p>Latest successful check: <code>${escapeHtml(latest?.checked_at ?? "none")}</code> · Alerts: <span class="${alerts.length ? "bad" : ""}">${escapeHtml(alerts.length)}</span></p>
+<p>Snapshot age: <strong>${escapeHtml(ageDays === null ? "—" : ageDays.toFixed(1) + " days")}</strong>${stale ? ` · <span class="bad">STALE: no snapshot newer than 8 days</span>` : ""}</p>
 <p>Last attempt: <code>${escapeHtml(lastRun?.checked_at ?? "none")}</code> · status <strong>${escapeHtml(lastRun?.status ?? "—")}</strong>${lastRun?.error ? ` · ${escapeHtml(lastRun.error)}` : ""}</p>
 
 <h2>Current artifact</h2>

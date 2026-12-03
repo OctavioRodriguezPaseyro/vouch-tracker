@@ -2,8 +2,16 @@ name: vouch-tracker
 
 on:
   schedule:
-    - cron: "0 12 * * 1"
+    - cron: "17 12 * * 1"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal or test-alert"
+        type: choice
+        options:
+          - normal
+          - test-alert
+        default: normal
 
 permissions:
   contents: write
@@ -23,12 +31,18 @@ jobs:
         with:
           node-version: 22
 
+      - name: Test alert logic
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'test-alert'
+        run: node scripts/test-alert.mjs
+
       - name: Collect exact artifact state
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'test-alert'
         env:
           GITHUB_TOKEN: ${{ secrets.VOUCH_GITHUB_TOKEN }}
         run: node scripts/collect.mjs
 
       - name: Commit snapshot
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'test-alert'
         run: |
           git config user.name "vouch-tracker"
           git config user.email "vouch-tracker@users.noreply.github.com"
@@ -41,7 +55,7 @@ jobs:
           fi
 
       - name: Open an issue on drift
-        if: hashFiles('data/alerts.json') != ''
+        if: (github.event_name != 'workflow_dispatch' || inputs.mode != 'test-alert') && hashFiles('data/alerts.json') != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
