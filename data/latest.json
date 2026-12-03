@@ -1,12 +1,12 @@
 {
   "kind": "snapshot",
-  "checked_at": "2026-12-03T02:36:54.134Z",
-  "scheduled_at": "2026-12-03T02:36:54.138Z",
+  "checked_at": "2026-12-03T02:37:49.141Z",
+  "scheduled_at": "2026-12-03T02:37:49.141Z",
   "trigger": "github-actions",
   "baseline_created_at": "2026-12-03T01:18:11.191Z",
   "alerts": [],
   "data": {
-    "checked_at": "2026-12-03T02:36:54.134Z",
+    "checked_at": "2026-12-03T02:37:49.141Z",
     "github": {
       "url": "https://github.com/OctavioRodriguezPaseyro/vouch-gate",
       "default_branch": "main",
