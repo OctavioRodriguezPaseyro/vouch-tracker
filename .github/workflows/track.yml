@@ -39,6 +39,8 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.mode != 'test-alert'
         env:
           GITHUB_TOKEN: ${{ secrets.VOUCH_GITHUB_TOKEN }}
+          TRACKER_EVENT: ${{ github.event_name }}
+          TRACKER_SCHEDULE: ${{ github.event.schedule }}
         run: node scripts/collect.mjs
 
       - name: Commit snapshot

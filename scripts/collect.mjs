@@ -16,6 +16,10 @@ const historyPath = join(DATA, "history.jsonl");
 const alertsPath = join(DATA, "alerts.json");
 
 const started = performance.now();
+const event = process.env.TRACKER_EVENT || null;
+const schedule = process.env.TRACKER_SCHEDULE || null;
+const validation =
+  event === "workflow_dispatch" || (Boolean(schedule) && schedule !== "17 12 * * 1");
 const report = await collect(
   { GITHUB_TOKEN: process.env.GITHUB_TOKEN },
   { knownVersion: null, forceExact: true },
@@ -40,6 +44,9 @@ const snapshot = {
   checked_at: report.checked_at,
   scheduled_at: now,
   trigger: "github-actions",
+  event,
+  schedule,
+  validation,
   baseline_created_at: baseline.created_at,
   alerts,
   data: report,
@@ -52,6 +59,9 @@ appendFileSync(
     scheduled_at: now,
     checked_at: report.checked_at,
     trigger: "github-actions",
+    event,
+    schedule,
+    validation,
     status: "ok",
     alerts,
     error: null,
@@ -69,6 +79,9 @@ console.log(
   JSON.stringify(
     {
       checked_at: report.checked_at,
+      event,
+      schedule,
+      validation,
       artifact_source: report.npm.artifact_source,
       exact_verification: report.npm.exact_verification,
       cli_sha256: report.npm.cli_sha256,

@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: "17 12 * * 2"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal or test-stale"
+        type: choice
+        options:
+          - normal
+          - test-stale
+        default: normal
 
 permissions:
   contents: read
@@ -19,7 +27,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Test stale logic
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'test-stale'
+        run: node scripts/test-stale.mjs
+
       - name: Check snapshot age
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'test-stale'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

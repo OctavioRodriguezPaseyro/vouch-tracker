@@ -26,7 +26,9 @@ The baseline is `data/baseline.json`, created once and never overwritten by the 
 .github/workflows/stale.yml   Tuesday staleness check
 scripts/collect.mjs           Node entrypoint used by the Action
 scripts/test-alert.mjs        synthetic drift check; never writes data/
-scripts/check-stale.mjs       fails when the latest snapshot is older than 8 days
+scripts/check-stale.mjs       fails when the latest snapshot is older than 7 days
+scripts/stale-logic.mjs       threshold logic
+scripts/test-stale.mjs        synthetic threshold check; never writes data/
 scripts/set-github-token.sh   stores the fine-grained PAT as an Actions secret
 src/tracker.js                collector (GitHub + npm + tarball hashing)
 src/index.js                  Cloudflare Worker status page
@@ -87,14 +89,18 @@ GitHub Actions cron is UTC:
 - cron: "17 12 * * 2"   # Tuesday staleness check
 ```
 
-The 17-minute offset avoids the top-of-hour window where GitHub schedules are more likely to be delayed or dropped. Each run commits a snapshot, which also keeps the scheduled workflow active. The Tuesday job opens or comments on an issue if `data/latest.json` is older than 8 days; the status page shows the same warning.
+The 17-minute offset avoids the top-of-hour window where GitHub schedules are more likely to be delayed or dropped. Each run commits a snapshot, which also keeps the scheduled workflow active. The Tuesday job opens or comments on an issue if `data/latest.json` is older than 7 days; the status page shows the same warning. The 7-day threshold catches a missed Monday run on the following Tuesday instead of waiting another week.
+
+Snapshots record `event`, `schedule`, and `validation`. The temporary `*/5` runs used for scheduled-path validation are marked `validation: true`; only a run with `schedule: "17 12 * * 1"` and `validation: false` counts as a weekly observation.
 
 ## Validation
 
 - **Normal run:** `gh workflow run track.yml --repo OctavioRodriguezPaseyro/vouch-tracker`.
 - **Synthetic alert:** `gh workflow run track.yml -f mode=test-alert`. It mutates an in-memory copy of the baseline, asserts that the expected drift fields are reported, and exits without touching `data/`, the real baseline, or the history.
+- **Synthetic stale check:** `gh workflow run stale.yml -f mode=test-stale`. It tests 1-day, 7-day, and 8-day timestamps in memory; no data is read or written.
 - **Staleness:** `gh workflow run stale.yml` checks the age of the latest snapshot.
 - **Two scheduled runs:** the workflow must complete twice with `event=schedule` before the deployment is considered closed.
+- **Final cron:** after the temporary `*/5` validation, the workflow must be restored to `17 12 * * 1` and a later run must record `schedule: "17 12 * * 1"`.
 
 ## Identities
 
