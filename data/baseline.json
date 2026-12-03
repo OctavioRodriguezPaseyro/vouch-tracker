@@ -1,0 +1,44 @@
+{
+  "kind": "baseline",
+  "created_at": "2026-12-03T01:18:11.191Z",
+  "data": {
+    "checked_at": "2026-12-03T01:18:10.386Z",
+    "github": {
+      "url": "https://github.com/OctavioRodriguezPaseyro/vouch-gate",
+      "default_branch": "main",
+      "head_sha": "bca006719cc35f6e026c1ba736758b8541cccae5",
+      "head_date": "2026-12-02T19:58:15Z",
+      "head_message": "docs: add the public pilot call",
+      "package_version": "0.2.3",
+      "readme_sha256": "4d86858c3cf1c992e61da947a0f38a499aa33cf6f76a11311eb3f7fb76294505"
+    },
+    "npm": {
+      "latest": "0.2.3",
+      "all_dist_tags": {
+        "latest": "0.2.3"
+      },
+      "package_version": "0.2.3",
+      "cli_sha256": "c91f1ff40f30f01466d58306875d18d47789e6a76db58ad5899a3a0e128404e1",
+      "readme_sha256": "23e5b3116af21981130b4247c7440e6d81b9ad080efc068af1cdfbd38745489d",
+      "integrity": "sha512-tCxMZsuBd7P/lzXqUOdSphJLP+rwnM3s7NEU3jSIhxJBmvVOzy/XFBDzaUwvC47OFOgFknLVmetS7FkX9u2qkg=="
+    },
+    "tag": {
+      "name": "v0.2.3",
+      "commit": "75e437da2b581a9675dc2c62f3c81cba94b8a455",
+      "package_version": "0.2.3",
+      "readme_sha256": "23e5b3116af21981130b4247c7440e6d81b9ad080efc068af1cdfbd38745489d",
+      "compared_to_main": {
+        "ahead_by": 17,
+        "behind_by": 0,
+        "status": "ahead"
+      }
+    },
+    "drift": {
+      "npm_readme_equals_tag_readme": true,
+      "npm_readme_equals_main_readme": false,
+      "main_version_equals_npm_version": true,
+      "main_ahead_of_tag": 17,
+      "same_version_different_commits": true
+    }
+  }
+}
