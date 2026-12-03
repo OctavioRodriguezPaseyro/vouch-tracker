@@ -47,5 +47,8 @@
       "main_ahead_of_tag": 17,
       "same_version_different_commits": true
     }
-  }
+  },
+  "validation": true,
+  "event": "workflow_dispatch",
+  "schedule": null
 }

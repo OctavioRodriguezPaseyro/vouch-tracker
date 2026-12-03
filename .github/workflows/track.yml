@@ -1,9 +1,8 @@
-# Temporary */5 schedule for scheduled-event validation; final cron is 17 12 * * 1.
 name: vouch-tracker
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "17 12 * * 1"
   workflow_dispatch:
     inputs:
       mode:
