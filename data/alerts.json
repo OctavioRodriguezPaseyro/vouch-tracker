@@ -1,0 +1,67 @@
+[
+  {
+    "field": "github.head_sha",
+    "baseline": "bca006719cc35f6e026c1ba736758b8541cccae5",
+    "current": "f8579cad1f406934dc269b445716cc6c60d96fde"
+  },
+  {
+    "field": "github.package_version",
+    "baseline": "0.2.3",
+    "current": "0.11.2"
+  },
+  {
+    "field": "github.readme_sha256",
+    "baseline": "4d86858c3cf1c992e61da947a0f38a499aa33cf6f76a11311eb3f7fb76294505",
+    "current": "221a3b7e5e3c47729245c2e196a0566386e78cd45afcfa2d86858c5c5eb9cacb"
+  },
+  {
+    "field": "npm.latest",
+    "baseline": "0.2.3",
+    "current": "0.11.2"
+  },
+  {
+    "field": "npm.package_version",
+    "baseline": "0.2.3",
+    "current": "0.11.2"
+  },
+  {
+    "field": "npm.cli_sha256",
+    "baseline": "c91f1ff40f30f01466d58306875d18d47789e6a76db58ad5899a3a0e128404e1",
+    "current": "6f8119ca5155c23721eea7823857b95d94ced743f9367a85b3c9890eeefbe4a6"
+  },
+  {
+    "field": "npm.readme_sha256",
+    "baseline": "23e5b3116af21981130b4247c7440e6d81b9ad080efc068af1cdfbd38745489d",
+    "current": "1d1fe5d94bf11e9c93ed86d16714ba5e2c0ce6c47015d2193ac92f9af451ea41"
+  },
+  {
+    "field": "npm.integrity",
+    "baseline": "sha512-tCxMZsuBd7P/lzXqUOdSphJLP+rwnM3s7NEU3jSIhxJBmvVOzy/XFBDzaUwvC47OFOgFknLVmetS7FkX9u2qkg==",
+    "current": "sha512-VFqA+A4X4OKlt5hOqbBNYexPidWzo6ckr/jf2aGEMZsQzzzNY0eqch/HEOnOH4yEvaOFwi0MuBdHQFOadqdYbQ=="
+  },
+  {
+    "field": "tag.name",
+    "baseline": "v0.2.3",
+    "current": "v0.11.2"
+  },
+  {
+    "field": "tag.commit",
+    "baseline": "75e437da2b581a9675dc2c62f3c81cba94b8a455",
+    "current": "79a8a2a2eeaa2fe992a23c8125fa6458cadbe873"
+  },
+  {
+    "field": "tag.package_version",
+    "baseline": "0.2.3",
+    "current": "0.11.2"
+  },
+  {
+    "field": "tag.readme_sha256",
+    "baseline": "23e5b3116af21981130b4247c7440e6d81b9ad080efc068af1cdfbd38745489d",
+    "current": "1d1fe5d94bf11e9c93ed86d16714ba5e2c0ce6c47015d2193ac92f9af451ea41"
+  },
+  {
+    "field": "tag.compared_to_main.ahead_by",
+    "baseline": 17,
+    "current": 29
+  }
+]
